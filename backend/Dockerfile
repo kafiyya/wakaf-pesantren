@@ -8,7 +8,8 @@ RUN apt-get update \
         libwebp-dev \
     && docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp \
     && docker-php-ext-install -j"$(nproc)" pdo_mysql gd \
-    && a2enmod rewrite headers \
+    && a2dismod mpm_event mpm_worker >/dev/null 2>&1 || true \
+    && a2enmod mpm_prefork rewrite headers \
     && rm -rf /var/lib/apt/lists/*
 
 # Pastikan .htaccess di /var/www/html aktif untuk Authorization header & proteksi config.php
