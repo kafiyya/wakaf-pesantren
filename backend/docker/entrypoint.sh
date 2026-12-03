@@ -1,6 +1,9 @@
 #!/bin/sh
 set -eu
 
+rm -f /etc/apache2/mods-enabled/mpm_*
+a2enmod mpm_prefork >/dev/null 2>&1 || true
+
 PORT="${PORT:-80}"
 sed -ri "s/Listen [0-9]+/Listen ${PORT}/" /etc/apache2/ports.conf
 sed -ri "s/<VirtualHost \*:[0-9]+>/<VirtualHost *:${PORT}>/" /etc/apache2/sites-available/000-default.conf
