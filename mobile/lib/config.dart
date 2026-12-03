@@ -9,8 +9,7 @@
 /// =============================================================
 const String apiBaseUrl = String.fromEnvironment(
   'API_BASE_URL',
-  defaultValue: 'http://10.190.11.102/wakaf/api/index.php',
+  defaultValue: 'https://wakaf-api-production-f778bd36.up.railway.app/api/index.php',
 );
-
 /// Nama aplikasi yang tampil di layar awal sebelum data lembaga dimuat.
 const String appName = 'Wakaf Pesantren';
