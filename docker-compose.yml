@@ -1,0 +1,42 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${WAKAF_DB_NAME:-wakaf_pesantren}
+      MYSQL_USER: ${WAKAF_DB_USER:-wakaf_user}
+      MYSQL_PASSWORD: ${WAKAF_DB_PASS:-wakaf_pass}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_pass}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p\"$$MYSQL_ROOT_PASSWORD\" --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${API_PORT:-8080}:80"
+    environment:
+      WAKAF_DB_HOST: ${WAKAF_DB_HOST:-db}
+      WAKAF_DB_PORT: ${WAKAF_DB_PORT:-3306}
+      WAKAF_DB_NAME: ${WAKAF_DB_NAME:-wakaf_pesantren}
+      WAKAF_DB_USER: ${WAKAF_DB_USER:-wakaf_user}
+      WAKAF_DB_PASS: ${WAKAF_DB_PASS:-wakaf_pass}
+      WAKAF_BASE_URL: ${WAKAF_BASE_URL:-}
+      WAKAF_DEBUG: ${WAKAF_DEBUG:-false}
+      AUTO_MIGRATE: ${AUTO_MIGRATE:-true}
+    volumes:
+      - uploads_data:/var/www/html/uploads
+
+volumes:
+  mysql_data:
+  uploads_data:

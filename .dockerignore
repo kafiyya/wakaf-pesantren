@@ -1,0 +1,11 @@
+mobile/
+.git/
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+dist/
+backend/api/uploads/*/*
+!backend/api/uploads/index.html
+!backend/api/uploads/.htaccess

@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: wakaf-pesantren-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /index.php?r=ping
+    # Aktifkan disk di paket berbayar Render agar file unggahan (bukti/foto) persisten:
+    # disk:
+    #   name: wakaf-uploads
+    #   mountPath: /var/www/html/uploads
+    #   sizeGB: 1
+    envVars:
+      - key: WAKAF_DB_HOST
+        sync: false
+      - key: WAKAF_DB_PORT
+        value: "3306"
+      - key: WAKAF_DB_NAME
+        sync: false
+      - key: WAKAF_DB_USER
+        sync: false
+      - key: WAKAF_DB_PASS
+        sync: false
+      - key: WAKAF_BASE_URL
+        sync: false
+      - key: WAKAF_DEBUG
+        value: "false"
+      - key: AUTO_MIGRATE
+        value: "true"

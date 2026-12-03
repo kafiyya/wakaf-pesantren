@@ -1,0 +1,10 @@
+.env
+.env.local
+dist/
+.idea/
+*.iml
+backend/api/uploads/bukti/*
+backend/api/uploads/program/*
+backend/api/uploads/kabar/*
+backend/api/uploads/aset/*
+!backend/api/uploads/**/.gitkeep
